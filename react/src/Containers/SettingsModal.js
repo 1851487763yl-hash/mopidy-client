@@ -11,7 +11,7 @@ import { LibraryActions, NotifyActions, ViewActions } from "Actions";
 import { EmptyAlbum } from "Reducers/StoreModel";
 
 /**
- * @param {import("Reducers").State} state 
+ * @param {import("Reducers").State} state
  */
 const mapStateToProps = (state) => ({
     open: state.view.settingsMenuOpen,
@@ -19,17 +19,18 @@ const mapStateToProps = (state) => ({
     networkState: state.network,
     doNotify: state.notify.enabled,
 });
-  
+
 const mapDispatchToProps = (dispatch) => ({
     onClose: () => dispatch(ViewActions.toggleSettingModal()),
-    onSetAlbumSortKeys: keys => dispatch(LibraryActions.sortAlbums(keys)),
-    onToggleDoNotify: event => dispatch(NotifyActions.enableNotifications(event.target.checked))
+    onSetAlbumSortKeys: (keys) => dispatch(LibraryActions.sortAlbums(keys)),
+    onToggleDoNotify: (event) =>
+        dispatch(NotifyActions.enableNotifications(event.target.checked)),
 });
 
 /**
  * @callback SettingsCallback
  * @param {MouseEvent}
- * @returns {void} 
+ * @returns {void}
  */
 
 /**
@@ -42,12 +43,25 @@ const mapDispatchToProps = (dispatch) => ({
  * @param {boolean} doNotify
  * @param {SettingsCallback} onToggleDoNotify
  */
-function SettingsModal({open, onClose, albumSortKeys, onSetAlbumSortKeys, networkState, doNotify, onToggleDoNotify}) {
-
+function SettingsModal({
+    open,
+    onClose,
+    albumSortKeys,
+    onSetAlbumSortKeys,
+    networkState,
+    doNotify,
+    onToggleDoNotify,
+}) {
     const options = [
         {
             text: "Sort albums by",
-            input: (<MultiSelect options={Object.keys(EmptyAlbum())} selection={albumSortKeys} onSelect={onSetAlbumSortKeys}/>)
+            input: (
+                <MultiSelect
+                    options={Object.keys(EmptyAlbum())}
+                    selection={albumSortKeys}
+                    onSelect={onSetAlbumSortKeys}
+                />
+            ),
         },
         {
             text: "Show server messages",
@@ -57,27 +71,24 @@ function SettingsModal({open, onClose, albumSortKeys, onSetAlbumSortKeys, networ
                     onChange={onToggleDoNotify}
                     checked={doNotify}
                 />
-            )
-        }
+            ),
+        },
     ];
 
     const states = [
         {
             text: "Server State",
-            value: networkState.serverState
+            value: networkState.serverState,
         },
         {
             text: "Socker State",
-            value: networkState.serverState
-        }
+            value: networkState.serverState,
+        },
     ];
-    
+
     return (
         <ScrollableModal open={open} onClose={onClose}>
-            <SettingsMenu
-                options={options}
-                states={states}
-            />
+            <SettingsMenu options={options} states={states} />
         </ScrollableModal>
     );
 }

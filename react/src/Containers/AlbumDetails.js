@@ -102,4 +102,3 @@ const AlbumDetails = ({ album, ...paperProps }) => {
 };
 
 export default AlbumDetails;
-

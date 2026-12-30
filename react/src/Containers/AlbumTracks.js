@@ -20,7 +20,13 @@ import AlbumTrack from "./AlbumTrack";
 /**
  * @param {AlbumTracksProps} props
  */
-const AlbumTracks = ({album, tracks, onTrackClick, playbackTrackUri, ...forwardProps}) => {
+const AlbumTracks = ({
+    album,
+    tracks,
+    onTrackClick,
+    playbackTrackUri,
+    ...forwardProps
+}) => {
     return (
         <GridList spacing={1} divider {...forwardProps}>
             {tracks.map((track, index) => (
@@ -29,7 +35,11 @@ const AlbumTracks = ({album, tracks, onTrackClick, playbackTrackUri, ...forwardP
                     track={track}
                     showArtist={album.artist_uris.length > 1}
                     onClick={() => {
-                        onTrackClick(track.uri, album.track_uris, track.uri === playbackTrackUri)
+                        onTrackClick(
+                            track.uri,
+                            album.track_uris,
+                            track.uri === playbackTrackUri,
+                        );
                     }}
                 />
             ))}
@@ -47,7 +57,12 @@ const mapStateToProps = (state, ownProps) => ({
 });
 
 const mapDispatchToProps = (dispatch) => ({
-    onTrackClick: (track_uri, track_uris, isActive) => dispatch(isActive ? PlaybackActions.toggle() : PlaybackActions.play(track_uri, track_uris))
+    onTrackClick: (track_uri, track_uris, isActive) =>
+        dispatch(
+            isActive
+                ? PlaybackActions.toggle()
+                : PlaybackActions.play(track_uri, track_uris),
+        ),
 });
 
 export default connect(mapStateToProps, mapDispatchToProps)(AlbumTracks);

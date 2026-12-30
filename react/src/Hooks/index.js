@@ -15,5 +15,5 @@ export {
     useTrackIcon,
     useTimeString,
     useReadableString,
-    useLongPress
-}
+    useLongPress,
+};

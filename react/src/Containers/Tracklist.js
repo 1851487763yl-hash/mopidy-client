@@ -9,13 +9,18 @@ import TracklistItem from "./TracklistItem";
 
 /**
  * @param {Object} props
- * @param {import("Reducers/TracklistReducer").StoredTracklistItem[]} props.items 
+ * @param {import("Reducers/TracklistReducer").StoredTracklistItem[]} props.items
  * @param {Function} props.onTrackClick
  * @param {boolean} props.scrollToActive
  * @param {*} props.dispatch Filter out redux dispatch from forwardProps
  */
-const Tracklist = ({items, onTrackClick, scrollToActive, dispatch, ...gridProps}) => {
-
+const Tracklist = ({
+    items,
+    onTrackClick,
+    scrollToActive,
+    dispatch,
+    ...gridProps
+}) => {
     return (
         <GridList spacing={1} divider {...gridProps}>
             {items.map((item, index) => (
@@ -30,7 +35,7 @@ const Tracklist = ({items, onTrackClick, scrollToActive, dispatch, ...gridProps}
 };
 
 /**
- * @param {import("Reducers").State} state 
+ * @param {import("Reducers").State} state
  */
 const mapStateToProps = (state) => ({
     items: selectTracklistTracks(state),

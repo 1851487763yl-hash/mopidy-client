@@ -54,4 +54,3 @@ const ResponsiveGrid = ({ children, placeholder = skeleton, ...gridProps }) => {
 };
 
 export default ResponsiveGrid;
-

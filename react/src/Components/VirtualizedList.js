@@ -15,12 +15,18 @@ import { FixedSizeList, areEqual } from "react-window";
  * @param {number} props.itemHeight
  * @param {ItemRenderFunction} props.itemRenderFunction
  */
-const VirtualizedList = ({width, height, itemData, itemHeight, itemRenderFunction, ...listProps}) => {
-
+const VirtualizedList = ({
+    width,
+    height,
+    itemData,
+    itemHeight,
+    itemRenderFunction,
+    ...listProps
+}) => {
     return (
         <FixedSizeList
             {...listProps}
-            height={height ? height : itemHeight*itemData.length}
+            height={height ? height : itemHeight * itemData.length}
             width={width}
             itemData={itemData}
             itemCount={itemData.length}
@@ -29,7 +35,7 @@ const VirtualizedList = ({width, height, itemData, itemHeight, itemRenderFunctio
         >
             {React.memo(itemRenderFunction, areEqual)}
         </FixedSizeList>
-    );   
-}
+    );
+};
 
 export default VirtualizedList;

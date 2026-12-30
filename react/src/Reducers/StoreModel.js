@@ -13,8 +13,8 @@ export const EmptyArtist = () => {
     return {
         uri: null,
         name: null,
-        album_uris: []
-    }
+        album_uris: [],
+    };
 };
 
 /** @returns {import("./LibraryReducer").StoredAlbum} */
@@ -28,7 +28,7 @@ export const EmptyAlbum = () => {
         artist_uri: null,
         track_uris: [],
         cover_uri: null,
-    }
+    };
 };
 
 /** @returns {import("./LibraryReducer").StoredTrack} */
@@ -43,6 +43,6 @@ export const EmptyTrack = () => {
         year: null,
         length: null,
         artist_uri: null,
-        album_uri: null
-    }
+        album_uri: null,
+    };
 };

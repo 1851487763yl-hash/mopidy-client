@@ -1,13 +1,13 @@
 import { ACTION_TYPES, LIBRARY_ACTIONS } from "Actions";
 
-/** 
+/**
  * @typedef StoredArtist
  * @property {string} uri
  * @property {string} name
  * @property {string[]} album_uris
  */
 
-/** 
+/**
  * @typedef StoredAlbum
  * @property {string} uri
  * @property {string} name
@@ -42,13 +42,13 @@ import { ACTION_TYPES, LIBRARY_ACTIONS } from "Actions";
  * @property {string} filterToken
  */
 
- /** @type {LibraryState} */
+/** @type {LibraryState} */
 const initialState = {
     artists: [],
     albums: [],
     tracks: [],
     albumSortKeys: [],
-    filterToken: undefined
+    filterToken: undefined,
 };
 
 /**
@@ -57,37 +57,36 @@ const initialState = {
  * @returns {LibraryState}
  */
 const LibraryReducer = (state = initialState, action) => {
-
-    if(action.type !== ACTION_TYPES.LIBRARY_ACTION) return state;
+    if (action.type !== ACTION_TYPES.LIBRARY_ACTION) return state;
 
     switch (action.case) {
         case LIBRARY_ACTIONS.INIT:
             return {
-                ...state, 
+                ...state,
                 artists: action.artists,
-                albums: action.albums, 
+                albums: action.albums,
                 tracks: action.tracks,
                 albumSortKeys: action.albumSortKeys || [],
             };
 
         case LIBRARY_ACTIONS.FETCH:
             return {
-                ...state, 
+                ...state,
                 artists: action.artists,
                 albums: action.albums,
-                tracks: action.tracks
+                tracks: action.tracks,
             };
-        
+
         case LIBRARY_ACTIONS.SET_FILTER:
             return {
                 ...state,
-                filterToken: action.token
+                filterToken: action.token,
             };
-        
+
         case LIBRARY_ACTIONS.SET_SORT_KEY:
             return {
                 ...state,
-                albumSortKeys: action.albumSortKeys || []
+                albumSortKeys: action.albumSortKeys || [],
             };
 
         default:

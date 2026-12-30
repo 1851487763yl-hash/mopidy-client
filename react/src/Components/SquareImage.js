@@ -35,4 +35,3 @@ const SquareImage = ({ src, children, ...paperProps }) => (
 );
 
 export default SquareImage;
-

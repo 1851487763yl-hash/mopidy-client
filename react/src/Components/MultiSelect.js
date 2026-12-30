@@ -53,4 +53,3 @@ const Multiselect = ({ options, selection, onSelect }) => {
 };
 
 export default Multiselect;
-

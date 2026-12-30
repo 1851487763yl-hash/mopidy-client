@@ -14,45 +14,42 @@ export const NOTIFY_ACTIONS = {
 Object.freeze(NOTIFY_ACTIONS);
 
 export function init() {
-    
-    return async dispatch => dispatch({
-        type: ACTION_TYPES.NOTIFY_ACTION,
-        case: NOTIFY_ACTIONS.INIT,
-        enabled: await readSetting("enableNotifications", true)
-    });
-
-};
+    return async (dispatch) =>
+        dispatch({
+            type: ACTION_TYPES.NOTIFY_ACTION,
+            case: NOTIFY_ACTIONS.INIT,
+            enabled: await readSetting("enableNotifications", true),
+        });
+}
 
 /**
- * 
+ *
  * @param {import("Stores/notifyStore").NotifyLevel} level
  * @param {string} msg
  * @param {{text: string, creator: Function}} action
  */
 export function notifyUser(level, msg) {
-    
-    if(typeof msg !== "string" && msg) msg = msg.toString ? msg.toString() : null;
-    
-    
+    if (typeof msg !== "string" && msg)
+        msg = msg.toString ? msg.toString() : null;
+
     return {
         type: ACTION_TYPES.NOTIFY_ACTION,
         case: NOTIFY_ACTIONS.NOTIFY_USER,
         level: level,
-        msg: msg
+        msg: msg,
     };
 }
 
 /**
- * 
+ *
  * @param {import("Stores/notifyStore").NotifyLevel} level
  * @param {string} msg
  * @param {{text: string, creator: Function}} action
  */
- export function notifyUserToReconnect(level, msg) {
-    
-    if(typeof msg !== "string" && msg) msg = msg.toString ? msg.toString() : null;
-    
-    
+export function notifyUserToReconnect(level, msg) {
+    if (typeof msg !== "string" && msg)
+        msg = msg.toString ? msg.toString() : null;
+
     return {
         type: ACTION_TYPES.NOTIFY_ACTION,
         case: NOTIFY_ACTIONS.NOTIFY_USER_TO_RECONNECT,
@@ -62,13 +59,13 @@ export function notifyUser(level, msg) {
             text: "Reconnect",
             type: ACTION_TYPES.NETWORK_ACTION,
             case: "connectToServer",
-            args: {}
-        }
+            args: {},
+        },
     };
 }
 
 /**
- * 
+ *
  * @param {boolean} enabled
  */
 export function enableNotifications(enabled) {
@@ -76,6 +73,6 @@ export function enableNotifications(enabled) {
     return {
         type: ACTION_TYPES.NOTIFY_ACTION,
         case: NOTIFY_ACTIONS.ENABLE_NOTIFICATIONS,
-        enabled: enabled
+        enabled: enabled,
     };
 }

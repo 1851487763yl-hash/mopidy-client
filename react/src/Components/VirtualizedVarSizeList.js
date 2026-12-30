@@ -58,4 +58,3 @@ const VirtualizedVarSizedList = ({
 };
 
 export default VirtualizedVarSizedList;
-

@@ -2,13 +2,12 @@ import BaseAPI from "./BaseAPI";
 
 import { UnknownPlaybackStateError } from "./Errors";
 
-
 /** @typedef {"play"|"pause"|"resume"|"stop"|"next"|"previous"} PlaybackCmd */
 /** @typedef {"playing"|"paused"|"stopped"} PlaybackState */
 
 export default class PlaybackAPI extends BaseAPI {
     /**
-     * @param {import('mopidy')} mopidy 
+     * @param {import('mopidy')} mopidy
      */
     constructor(mopidy) {
         // set mopidy connector
@@ -18,7 +17,7 @@ export default class PlaybackAPI extends BaseAPI {
         this._state = null;
 
         // Keep track of this._api state
-        this._mopidy.on("event:playbackStateChanged", args =>{
+        this._mopidy.on("event:playbackStateChanged", (args) => {
             this._state = args.new_state;
         });
     }
@@ -28,18 +27,17 @@ export default class PlaybackAPI extends BaseAPI {
      * @returns {{state: string, track_uri: string, timePosition: number}}
      */
     async fetchInfo() {
-
         await this._initApi();
-        
+
         this._state = await this._api.getState({});
 
-        if(this._state === "stopped") {
+        if (this._state === "stopped") {
             return {
                 state: this._state,
                 track_uri: null,
                 timePosition: 0,
-                timePositionUpdated: 0
-            }
+                timePositionUpdated: 0,
+            };
         }
 
         /** @type {import('./TracklistAPI').mpd_tracklist_item} */
@@ -52,62 +50,57 @@ export default class PlaybackAPI extends BaseAPI {
             state: this._state,
             track_uri: tltrack.track.uri,
             timePosition: timePosition,
-            timePositionUpdated: Date.now()
+            timePositionUpdated: Date.now(),
         };
     }
-
 
     /**
      * Toggles Playback: STOPPED -> PLAYING <-> PAUSED
      */
     async togglePlayback() {
+        if (!this._api) return;
 
-        if(!this._api) return;
-
-        switch(this._state) {
+        switch (this._state) {
             case "stopped":
                 return this._api.play({});
 
             case "paused":
                 return this._api.resume({});
-            
+
             case "playing":
                 return this._api.pause({});
-            
+
             default:
                 throw new UnknownPlaybackStateError(this._state);
         }
     }
-    
+
     /**
-     * @param {number} tlid 
+     * @param {number} tlid
      */
     async playTrack(tlid) {
+        if (!this._api) return;
 
-        if(!this._api) return;
-
-        return this._api.play({tlid: tlid});
+        return this._api.play({ tlid: tlid });
     }
 
     /**
      * Since most this._api api calls do not require arguments, we use a single api wrapper frunction
-     * @param {PlaybackCmd} cmd 
+     * @param {PlaybackCmd} cmd
      * @param {Object.<string,any>} args Optional arguments for cmd
      */
-    async sendCmd(cmd, args={}) {
-
-        if(!this._api) return;
+    async sendCmd(cmd, args = {}) {
+        if (!this._api) return;
 
         return this._api[cmd](args);
     }
 
     /**
-     * @param {number} timePosition 
+     * @param {number} timePosition
      */
     async seek(timePosition) {
+        if (!this._api) return;
 
-        if(!this._api) return;
-
-        return this._api.seek({"time_position": timePosition});
+        return this._api.seek({ time_position: timePosition });
     }
-};
+}

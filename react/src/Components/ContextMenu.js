@@ -8,49 +8,46 @@ const MenuNoTextSelection = styledNoTextSelection(Menu);
 const MenuListNoTextSelection = styledNoTextSelection(MenuList);
 
 /**
- * 
+ *
  * @param {Object} param
  * @param {Element} param.anchorEl Anchor element to use in browser view
  * @param {boolean} param.open Open state in mobile view
  * @param {Function} param.onClose onClose callback for mobile view
- * @returns 
+ * @returns
  */
-const ContextMenu = ({anchorEl, open, onClose, ...menuListProps}) => {
-    
+const ContextMenu = ({ anchorEl, open, onClose, ...menuListProps }) => {
     const [menuOpen, setMenuOpen] = React.useState(false);
 
     React.useEffect(() => {
-
-        if(anchorEl == null) return () => {};
+        if (anchorEl == null) return () => {};
 
         anchorEl.onclick = (event) => {
-            event.stopPropagation()
+            event.stopPropagation();
             setMenuOpen(!menuOpen);
         };
 
         return () => {
             anchorEl.onclick = () => {};
         };
-
     }, [anchorEl, menuOpen]);
 
     const handleClose = (event) => {
-        event.stopPropagation()
+        event.stopPropagation();
         setMenuOpen(false);
     };
-    
+
     return (
         <>
             <BrowserView>
                 <MenuNoTextSelection
                     anchorEl={anchorEl}
                     anchorOrigin={{
-                        vertical: 'bottom',
-                        horizontal: 'left',
+                        vertical: "bottom",
+                        horizontal: "left",
                     }}
                     transformOrigin={{
-                        vertical: 'top',
-                        horizontal: 'left',
+                        vertical: "top",
+                        horizontal: "left",
                     }}
                     open={menuOpen}
                     onClick={handleClose}
@@ -66,7 +63,7 @@ const ContextMenu = ({anchorEl, open, onClose, ...menuListProps}) => {
                 </Dialog>
             </MobileView>
         </>
-    )
-}
+    );
+};
 
 export default ContextMenu;

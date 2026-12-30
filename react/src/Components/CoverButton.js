@@ -48,4 +48,3 @@ const CoverButton = ({ src, showButton, children }) => {
 };
 
 export default CoverButton;
-
