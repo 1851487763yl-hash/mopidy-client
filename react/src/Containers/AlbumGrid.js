@@ -1,17 +1,15 @@
 import React from "react";
 import { connect } from "react-redux";
 
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 import { Skeleton } from "@mui/material";
 
 import selectSortedAndFilteredAlbums from "Selectors/selectSortedAndFilteredAlbums";
 import { ResponsiveGrid } from "Components";
 import AlbumGridTile from "./AlbumGridTile";
 
-const useStyles = makeStyles((theme) => ({
-    square: {
-        paddingTop: "100%",
-    },
+const StyledSkeleton = styled(Skeleton)(({ theme }) => ({
+    paddingTop: "100%",
 }));
 
 /**
@@ -27,14 +25,9 @@ const mapStateToProps = (state) => ({
  * @param {import("Reducers/LibraryReducer").StoredAlbum[]} props.albums
  */
 const AlbumGrid = ({ albums, dispatch, ...forwardProps }) => {
-    const classes = useStyles();
     const skeleton = (
         <React.Fragment>
-            <Skeleton
-                animation={false}
-                variant="rect"
-                className={classes.square}
-            />
+            <StyledSkeleton animation={false} variant="rect" />
             <Skeleton animation={false} variant="text" />
             <Skeleton animation={false} variant="text" />
         </React.Fragment>
