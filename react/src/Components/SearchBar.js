@@ -1,17 +1,16 @@
 import React from "react";
 
 import { Paper, IconButton, Input } from "@mui/material";
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 import { Search, Menu, Clear } from "@mui/icons-material";
 
-const useStyles = makeStyles((theme) => ({
-    paper: {
-        display: "flex",
-        alignItems: "center",
-    },
-    input: {
-        flexGrow: 1,
-    },
+const StyledPaper = styled(Paper)(({ theme }) => ({
+    display: "flex",
+    alignItems: "center",
+}));
+
+const StyledInput = styled(Input)(({ theme }) => ({
+    flexGrow: 1,
 }));
 
 /**
@@ -32,7 +31,6 @@ const useStyles = makeStyles((theme) => ({
  * @param {OnClickCallback} props.onMenuClick
  */
 const SearchBar = ({ onInput, onMenuClick }) => {
-    const classes = useStyles();
     const inputRef = React.useRef(null);
     const [inputValue, setInputValue] = React.useState("");
 
@@ -81,12 +79,11 @@ const SearchBar = ({ onInput, onMenuClick }) => {
     }
 
     return (
-        <Paper className={classes.paper} elevation={4}>
+        <StyledPaper elevation={4}>
             <IconButton onClick={onMenuClick}>
                 <Menu fontSize="inherit" />
             </IconButton>
-            <Input
-                className={classes.input}
+            <StyledInput
                 inputRef={inputRef}
                 disableUnderline
                 value={inputValue}
@@ -95,7 +92,7 @@ const SearchBar = ({ onInput, onMenuClick }) => {
                 onKeyDown={handleKeyDown}
             />
             {rightHandButton()}
-        </Paper>
+        </StyledPaper>
     );
 };
 
