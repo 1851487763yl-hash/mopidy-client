@@ -1,17 +1,17 @@
-import React from 'react';
+import React from "react";
 
-import { Paper, IconButton, Input} from "@mui/material";
-import { makeStyles } from '@mui/styles';
-import {Search, Menu, Clear} from "@mui/icons-material";
+import { Paper, IconButton, Input } from "@mui/material";
+import { makeStyles } from "@mui/styles";
+import { Search, Menu, Clear } from "@mui/icons-material";
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles((theme) => ({
     paper: {
         display: "flex",
-        alignItems: "center"
+        alignItems: "center",
     },
     input: {
         flexGrow: 1,
-    }
+    },
 }));
 
 /**
@@ -31,25 +31,24 @@ const useStyles = makeStyles(theme => ({
  * @param {OnInputCallback} props.onInput
  * @param {OnClickCallback} props.onMenuClick
  */
-const SearchBar = ({onInput, onMenuClick}) => {
-
+const SearchBar = ({ onInput, onMenuClick }) => {
     const classes = useStyles();
     const inputRef = React.useRef(null);
-    const [inputValue, setInputValue] = React.useState("")
+    const [inputValue, setInputValue] = React.useState("");
 
     /**
      * Special key press handling
-     * @param {KeyboardEvent} event 
+     * @param {KeyboardEvent} event
      */
     function handleKeyDown(event) {
-        if(event.key === "Escape") {
-           clear(event);
+        if (event.key === "Escape") {
+            clear(event);
         }
     }
 
     /**
-     * 
-     * @param {MouseEvent|KeyboardEvent} event 
+     *
+     * @param {MouseEvent|KeyboardEvent} event
      */
     function clear(event) {
         event.preventDefault();
@@ -59,7 +58,7 @@ const SearchBar = ({onInput, onMenuClick}) => {
 
     /**
      * Is slower than onKeyDown :-/
-     * @param {InputEvent} event 
+     * @param {InputEvent} event
      */
     function handleInput(event) {
         event.preventDefault();
@@ -68,27 +67,25 @@ const SearchBar = ({onInput, onMenuClick}) => {
     }
 
     function rightHandButton() {
-        if(inputValue === "") return (
-            <IconButton onClick={() => inputRef.current.focus()}>
-                <Search fontSize="inherit"/>
-            </IconButton>
-        )
+        if (inputValue === "")
+            return (
+                <IconButton onClick={() => inputRef.current.focus()}>
+                    <Search fontSize="inherit" />
+                </IconButton>
+            );
         return (
             <IconButton onClick={clear}>
-                <Clear fontSize="inherit"/>
-            </IconButton>   
-        )
-    }
-    
-    return (
-        <Paper
-            className={classes.paper}
-            elevation={4}
-        >
-            <IconButton onClick={onMenuClick}>
-                <Menu fontSize="inherit"/>
+                <Clear fontSize="inherit" />
             </IconButton>
-            <Input 
+        );
+    }
+
+    return (
+        <Paper className={classes.paper} elevation={4}>
+            <IconButton onClick={onMenuClick}>
+                <Menu fontSize="inherit" />
+            </IconButton>
+            <Input
                 className={classes.input}
                 inputRef={inputRef}
                 disableUnderline

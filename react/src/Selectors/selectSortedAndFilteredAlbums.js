@@ -9,16 +9,14 @@ import { EmptyAlbum } from "Reducers/StoreModel";
  * @param {string} token
  */
 function filterAlbumsByToken(storedAlbums, storedArtists, storedTracks, token) {
+    if (!token || token === "") return [...storedAlbums];
 
-    if(!token || token === "") return [...storedAlbums]
-
-    return storedAlbums.filter(album => {
-
+    return storedAlbums.filter((album) => {
         // check album name
-        if(album.name.toLowerCase().search(token) !== -1) return true;
+        if (album.name.toLowerCase().search(token) !== -1) return true;
 
         // check album artists
-        if(album.artistName.toLowerCase().search(token) !== -1) return true;
+        if (album.artistName.toLowerCase().search(token) !== -1) return true;
 
         // check track artists
         // TODO: adjust for new store model
@@ -28,41 +26,44 @@ function filterAlbumsByToken(storedAlbums, storedArtists, storedTracks, token) {
 
         // No match found
         return false;
-
     });
 }
 
 /**
- * 
- * @param {string|number} a 
- * @param {string|number} b 
+ *
+ * @param {string|number} a
+ * @param {string|number} b
  */
-function customCompare(a,b) {
-    const strA = String( (a !== null && typeof a === "object") ? a.name : a).replace(/^(The|the|Die|die)\s/,"");
-    const strB = String( (b !== null && typeof b === "object") ? b.name : b).replace(/^(The|the|Die|die)\s/,"");
+function customCompare(a, b) {
+    const strA = String(
+        a !== null && typeof a === "object" ? a.name : a,
+    ).replace(/^(The|the|Die|die)\s/, "");
+    const strB = String(
+        b !== null && typeof b === "object" ? b.name : b,
+    ).replace(/^(The|the|Die|die)\s/, "");
     return strA.localeCompare(strB);
-} 
+}
 
 /**
- * 
- * @param {import("Reducers/LibraryReducer").StoredAlbum[]} albums 
+ *
+ * @param {import("Reducers/LibraryReducer").StoredAlbum[]} albums
  * @param {string[]} sortKeys
  */
 function sortAlbums(albums, sortKeys) {
-
     console.log(sortKeys);
 
-    if(!sortKeys || !Array.isArray(sortKeys) || !sortKeys.length) return albums;
-    
+    if (!sortKeys || !Array.isArray(sortKeys) || !sortKeys.length)
+        return albums;
+
     //remove unsortable attributes from sort list
     const album = EmptyAlbum();
-    const filteredKeys = sortKeys.filter(key => album.hasOwnProperty(key));
-    
+    const filteredKeys = sortKeys.filter((key) => album.hasOwnProperty(key));
+
     let compRes = 0;
-    return albums.sort((a,b) => {
-        for(let key of filteredKeys) {
+    return albums.sort((a, b) => {
+        for (let key of filteredKeys) {
             compRes = customCompare(a[key], b[key]);
-            if( compRes !== 0 ) return compRes;
+            if (compRes !== 0) return compRes;
         }
         return 0;
     });
@@ -70,14 +71,19 @@ function sortAlbums(albums, sortKeys) {
 
 export default createSelector(
     [
-        state => state.library.filterToken,
-        state => state.library.albumSortKeys,
-        state => state.library.albums,
-        state => state.library.artist,
-        state => state.library.tracks
+        (state) => state.library.filterToken,
+        (state) => state.library.albumSortKeys,
+        (state) => state.library.albums,
+        (state) => state.library.artist,
+        (state) => state.library.tracks,
     ],
     (filterToken, sortKeys, storedAlbums, storedArtists, storedTracks) => {
-        let filteredAlbums = filterAlbumsByToken(storedAlbums, storedArtists, storedTracks, filterToken);
+        let filteredAlbums = filterAlbumsByToken(
+            storedAlbums,
+            storedArtists,
+            storedTracks,
+            filterToken,
+        );
         return sortAlbums(filteredAlbums, sortKeys);
-    }
-)
+    },
+);

@@ -28,4 +28,3 @@ const LinkListItem = (props) => {
 };
 
 export default LinkListItem;
-

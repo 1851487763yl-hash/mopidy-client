@@ -8,21 +8,27 @@ import useIntersection from "Hooks/useIntersection";
  * @param {string} [options.rootMargin]
  * @param {number} [options.threshold]
  */
-const Placeholder =  ({observeRef, placeholder, children, root, rootId, rootMargin, threshold}) => {
-    
+const Placeholder = ({
+    observeRef,
+    placeholder,
+    children,
+    root,
+    rootId,
+    rootMargin,
+    threshold,
+}) => {
     const [isIntersecting, setObservant] = useIntersection({
         root: root,
         rootId: rootId,
         rootMargin: rootMargin,
-        threshold: threshold
+        threshold: threshold,
     });
 
     React.useEffect(() => {
         setObservant(observeRef.current);
-    }, [observeRef, setObservant])
+    }, [observeRef, setObservant]);
 
     return isIntersecting ? children : placeholder;
-
 };
 
 export default Placeholder;

@@ -27,9 +27,7 @@ const GridList = ({ children, divider, ...gridProps }) => {
             ) : null}
             {React.Children.map(children, (child) => (
                 <React.Fragment>
-                    <Grid size={12}>
-                        {child}
-                    </Grid>
+                    <Grid size={12}>{child}</Grid>
                     {divider ? (
                         <Grid size={12}>
                             <Divider light />
@@ -42,4 +40,3 @@ const GridList = ({ children, divider, ...gridProps }) => {
 };
 
 export default GridList;
-

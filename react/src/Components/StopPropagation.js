@@ -1,9 +1,10 @@
 import React from "react";
 
-const StopPropagation = ({children}) => {
-    
-    const stopPropagation = (e) => {e.stopPropagation()};
-    
+const StopPropagation = ({ children }) => {
+    const stopPropagation = (e) => {
+        e.stopPropagation();
+    };
+
     return (
         <div
             onClick={stopPropagation}
@@ -13,7 +14,7 @@ const StopPropagation = ({children}) => {
             onTouchEnd={stopPropagation}
             children={children}
         />
-    )
+    );
 };
 
 export default StopPropagation;

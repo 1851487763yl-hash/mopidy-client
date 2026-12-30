@@ -27,7 +27,7 @@ const StyledArtist = styled(NoTextSelection)(({ theme }) => ({
     fontWeight: "normal",
 }));
 
-const StyledSlider = styled('div')(({ theme }) => ({
+const StyledSlider = styled("div")(({ theme }) => ({
     position: "absolute",
     top: 0,
     transform: "translate(0,-100%)",
@@ -80,11 +80,7 @@ const PlaybackCtrlBar = React.forwardRef(
                         </PlaybackButton>
                     </ButtonGroup>
                     <StyledBox flexGrow={2}>
-                        <StyledTrack
-                            variant="subtitle1"
-                            color="inherit"
-                            noWrap
-                        >
+                        <StyledTrack variant="subtitle1" color="inherit" noWrap>
                             {playbackTrack.name}
                         </StyledTrack>
                         <StyledArtist
@@ -125,4 +121,3 @@ export default connect(
     null,
     options,
 )(PlaybackCtrlBar);
-

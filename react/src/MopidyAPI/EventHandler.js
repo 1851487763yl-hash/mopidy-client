@@ -1,5 +1,10 @@
-
-import { LibraryActions, TracklistActions, PlaybackActions, NetworkActions, NotifyActions } from "Actions";
+import {
+    LibraryActions,
+    TracklistActions,
+    PlaybackActions,
+    NetworkActions,
+    NotifyActions,
+} from "Actions";
 import Store from "Store";
 
 /** @typedef {
@@ -22,31 +27,30 @@ import Store from "Store";
 
 /**
  * Handle events of type "state"
- * @param {ServerState} state 
+ * @param {ServerState} state
  */
 export function handleServerEvent(state) {
-
     // Set network state
     Store.dispatch(NetworkActions.setServerState(state));
 
     Store.dispatch(notifyUser(state));
-    
+
     // fetch info from server
-    if(state === "state:online") {
+    if (state === "state:online") {
         Store.dispatch(PlaybackActions.fetch());
         Store.dispatch(TracklistActions.fetch());
         Store.dispatch(LibraryActions.fetch());
     }
-};
+}
 
 /**
- * 
- * @param {ServerState} state 
+ *
+ * @param {ServerState} state
  */
 function notifyUser(state) {
     console.log(state);
     // Notify user
-    switch(state) {
+    switch (state) {
         case "state:online":
             return NotifyActions.notifyUser("info", "Connected to server.");
 
@@ -54,10 +58,16 @@ function notifyUser(state) {
             return NotifyActions.notifyUser("info", "Reconnecting...");
 
         case "reconnectionPending":
-            return NotifyActions.notifyUserToReconnect("error", "Waiting to reconnect...");
+            return NotifyActions.notifyUserToReconnect(
+                "error",
+                "Waiting to reconnect...",
+            );
 
         case "state:offline":
-            return NotifyActions.notifyUserToReconnect("error", "Could not connect to server.");
+            return NotifyActions.notifyUserToReconnect(
+                "error",
+                "Could not connect to server.",
+            );
 
         default:
             return {};
@@ -66,69 +76,79 @@ function notifyUser(state) {
 
 /**
  * Handle events of type "state"
- * @param {SocketState} state 
+ * @param {SocketState} state
  */
 export function handleSocketEvent(state) {
     Store.dispatch(NetworkActions.setSocketState(state));
-};
+}
 
 /**
  * Handle events of type "event"
- * @param {MpdEvent} event 
- * @param {Object} args 
+ * @param {MpdEvent} event
+ * @param {Object} args
  */
 export function handleMpdEvent(event, args) {
-    switch(event) {
+    switch (event) {
         case "event:playbackStateChanged":
-            if(args.new_state === "stopped"){
-                Store.dispatch(PlaybackActions.update({
-                    state: "stopped",
-                    track_uri: null,
-                    timePosition: 0,
-                    timePositionUpdated: 0
-                }));
+            if (args.new_state === "stopped") {
+                Store.dispatch(
+                    PlaybackActions.update({
+                        state: "stopped",
+                        track_uri: null,
+                        timePosition: 0,
+                        timePositionUpdated: 0,
+                    }),
+                );
             }
-        break;
-        
+            break;
+
         case "event:trackPlaybackStarted":
-            Store.dispatch(PlaybackActions.update({
-                state: "playing",
-                track_uri: args.tl_track.track.uri,
-                timePosition: 0,
-                timePositionUpdated: Date.now()
-            }));
-        break;
+            Store.dispatch(
+                PlaybackActions.update({
+                    state: "playing",
+                    track_uri: args.tl_track.track.uri,
+                    timePosition: 0,
+                    timePositionUpdated: Date.now(),
+                }),
+            );
+            break;
 
         case "event:trackPlaybackResumed":
-            Store.dispatch(PlaybackActions.update({
-                state: "playing",
-                timePosition: args.time_position,
-                timePositionUpdated: Date.now()
-            }));
-        break;
-        
+            Store.dispatch(
+                PlaybackActions.update({
+                    state: "playing",
+                    timePosition: args.time_position,
+                    timePositionUpdated: Date.now(),
+                }),
+            );
+            break;
+
         case "event:trackPlaybackPaused":
-            Store.dispatch(PlaybackActions.update({
-                state: "paused",
-                timePosition: args.time_position,
-                timePositionUpdated: Date.now()
-            }));
-        break;
+            Store.dispatch(
+                PlaybackActions.update({
+                    state: "paused",
+                    timePosition: args.time_position,
+                    timePositionUpdated: Date.now(),
+                }),
+            );
+            break;
 
         case "event:trackPlaybackEnded":
         case "event:trackPlaybackStopped":
-        break;
+            break;
 
         case "event:seeked":
-            Store.dispatch(PlaybackActions.update({
-                timePosition: args.time_position,
-                timePositionUpdated: Date.now()
-            }));
-        break;
+            Store.dispatch(
+                PlaybackActions.update({
+                    timePosition: args.time_position,
+                    timePositionUpdated: Date.now(),
+                }),
+            );
+            break;
 
         case "event:tracklistChanged":
             Store.dispatch(TracklistActions.fetch());
-        break;
+            break;
 
         default:
             console.debug("Event not handled here:", event, args);

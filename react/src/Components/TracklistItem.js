@@ -12,19 +12,19 @@ import useScrollToIfActive from "Hooks/useScrollToIfActive";
 import StopPropagation from "./StopPropagation";
 
 const StyledCover = styled(Grid, {
-    shouldForwardProp: (prop) => prop !== "coverWidth"
+    shouldForwardProp: (prop) => prop !== "coverWidth",
 })(({ coverWidth }) => ({
     maxWidth: coverWidth,
 }));
 
 const StyledTrackName = styled(Typography, {
-    shouldForwardProp: (prop) => prop !== "playbackState"
+    shouldForwardProp: (prop) => prop !== "playbackState",
 })(({ playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "normal" : "bolder",
 }));
 
 const StyledText = styled(Typography, {
-    shouldForwardProp: (prop) => prop !== "playbackState"
+    shouldForwardProp: (prop) => prop !== "playbackState",
 })(({ playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "lighter" : "normal",
 }));

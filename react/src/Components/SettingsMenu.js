@@ -29,38 +29,34 @@ const StyledTextBox = styled(Box)(({ theme }) => ({
  * @param {{text: string, value: string|number}[]} props.states
  */
 const SettingsMenu = ({ options, states }) => (
-        <Paper>
-            <List>
-                {options.map((option, key) => (
-                    <StyledBox
-                        display="flex"
-                        key={key}
-                        direction="row"
-                        justify="space-between"
-                        alignItems="baseline"
-                    >
-                        <StyledTextBox
-                            align="left"
-                            flexShrink={0}
-                        >
-                            <Typography>{option.text}</Typography>
-                        </StyledTextBox>
-                        <Box align="right" flexGrow={1} overflow="hidden">
-                            {option.input}
-                        </Box>
-                    </StyledBox>
-                ))}
-                <Divider />
-                {states.map((state, key) => (
-                    <ListItem key={key}>
-                        <ListItemText>
-                            {state.text}: {state.value}
-                        </ListItemText>
-                    </ListItem>
-                ))}
-            </List>
-        </Paper>
-    );
+    <Paper>
+        <List>
+            {options.map((option, key) => (
+                <StyledBox
+                    display="flex"
+                    key={key}
+                    direction="row"
+                    justify="space-between"
+                    alignItems="baseline"
+                >
+                    <StyledTextBox align="left" flexShrink={0}>
+                        <Typography>{option.text}</Typography>
+                    </StyledTextBox>
+                    <Box align="right" flexGrow={1} overflow="hidden">
+                        {option.input}
+                    </Box>
+                </StyledBox>
+            ))}
+            <Divider />
+            {states.map((state, key) => (
+                <ListItem key={key}>
+                    <ListItemText>
+                        {state.text}: {state.value}
+                    </ListItemText>
+                </ListItem>
+            ))}
+        </List>
+    </Paper>
+);
 
 export default SettingsMenu;
-

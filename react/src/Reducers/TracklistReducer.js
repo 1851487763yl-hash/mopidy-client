@@ -1,6 +1,6 @@
 import { ACTION_TYPES, TRACKLIST_ACTIONS } from "Actions";
 
-/** 
+/**
  * @typedef StoredTracklistItem
  * @property {number} tlid Tracklist Item Id
  * @property {string} track_uri Track uri
@@ -11,10 +11,10 @@ import { ACTION_TYPES, TRACKLIST_ACTIONS } from "Actions";
  * @property {StoredTracklistItem[]} items
  */
 
- /** @type {TracklistState} */
+/** @type {TracklistState} */
 const initialState = {
-    items: []
-}
+    items: [],
+};
 
 /**
  * @param {TracklistState} state
@@ -22,14 +22,13 @@ const initialState = {
  * @returns {TracklistState}
  */
 const TracklistReducer = (state = initialState, action) => {
-    
-    if(action.type !== ACTION_TYPES.TRACKLIST_ACTION) return state;
+    if (action.type !== ACTION_TYPES.TRACKLIST_ACTION) return state;
 
     switch (action.case) {
         case TRACKLIST_ACTIONS.FETCH:
             return {
                 ...state,
-                items: action.tracklistItems || []
+                items: action.tracklistItems || [],
             };
 
         case TRACKLIST_ACTIONS.INIT:

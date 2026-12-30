@@ -9,8 +9,8 @@ import { ACTION_TYPES, NETWORK_ACTIONS } from "Actions";
 /** @type {NetworkState} */
 const initialState = {
     serverState: undefined,
-    socketState: undefined
-}
+    socketState: undefined,
+};
 
 /**
  * @param {NetworkState} state
@@ -18,20 +18,19 @@ const initialState = {
  * @returns {NetworkState}
  */
 const NetworkReducer = (state = initialState, action) => {
-
-    if(action.type !== ACTION_TYPES.NETWORK_ACTION) return state;
+    if (action.type !== ACTION_TYPES.NETWORK_ACTION) return state;
 
     switch (action.case) {
         case NETWORK_ACTIONS.SET_SERVER_STATE:
             return {
-                ...state, 
-                serverState : action.state
+                ...state,
+                serverState: action.state,
             };
 
         case NETWORK_ACTIONS.SET_SOCKET_STATE:
             return {
-                ...state, 
-                socketState : action.state
+                ...state,
+                socketState: action.state,
             };
 
         default:

@@ -19,21 +19,20 @@ const emptyTrack = {
     length: null,
     year: null,
     artist: Artist(null),
-    album: Album(null)
-}
+    album: Album(null),
+};
 
 /**
- * 
+ *
  * @param {import("MopidyAPI/LibraryAPI").mpd_track} mpd_track
  * @param {import("./Artist").Artist} [artist]
  * @param {import("./Album").Album} [album]
  * @returns {Track}
  */
 function Track(mpd_track, artist, album) {
+    if (!mpd_track) return emptyTrack;
 
-    if(!mpd_track) return emptyTrack;
-
-    const year = mpd_track.date.slice(0,4);
+    const year = mpd_track.date.slice(0, 4);
 
     return {
         name: mpd_track.name,
@@ -42,8 +41,8 @@ function Track(mpd_track, artist, album) {
         length: mpd_track.length,
         year: year,
         artist: artist || Artist(mpd_track.artists[0]),
-        album: album || Album(mpd_track.album)
-    }
+        album: album || Album(mpd_track.album),
+    };
 }
 
 export default Track;
